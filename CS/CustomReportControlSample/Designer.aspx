@@ -18,6 +18,14 @@
         </svg>
     </script>
 
+    <script type="text/javascript">
+        function onCustomizeToolbox(s, e) {
+            // Show the custom Number property in the Expressions tab and Expression Editor.
+            e.ControlsFactory.setExpressionBinding("NumericLabel", "Number", ["BeforePrint", "PrintOnPage"]);
+        }
+    </script>
+
     <dx:ASPxReportDesigner EnableRichTextEditor="False" ID="ASPxReportDesigner1" runat="server">
+        <ClientSideEvents CustomizeToolbox="onCustomizeToolbox" />
     </dx:ASPxReportDesigner>
 </asp:Content>
