@@ -2,6 +2,7 @@
 <%@ Import Namespace="System.IO" %>
 <%@ Import Namespace="DevExpress.XtraReports.Web" %>
 <%@ Import Namespace="CustomReportControlSample.Services" %>
+<%@ Import Namespace="Microsoft.Extensions.Logging" %>
 
 <script runat="server">
         
@@ -16,7 +17,7 @@
         System.Net.ServicePointManager.SecurityProtocol = System.Net.ServicePointManager.SecurityProtocol Or System.Net.SecurityProtocolType.Tls12
         ASPxReportDesigner.StaticInitialize()
 
-        DevExpress.XtraReports.Web.ClientControls.LoggerService.Initialize(Sub(ex, message) System.Diagnostics.Debug.WriteLine("[{0}]: Exception occurred. Message: '{1}'. Exception Details:" & vbCrLf & "{2}", DateTime.Now, message, ex))
+        DevExpress.XtraReports.Web.ClientControls.LoggerService.SetLoggerFactory(LoggerFactory.Create(Sub(builder) builder.AddDebug()))
 
         AddHandler DevExpress.Web.ASPxWebControl.CallbackError, AddressOf Application_Error
     End Sub
